@@ -1,0 +1,3 @@
+# geolocation-service/requirements.txt
+Flask
+psycopg2-binary

@@ -2,16 +2,37 @@
 version: '3.8'
 
 services:
-  # Definición del primer servicio
-  geolocation-service:
-    build: ./geolocation-service  # Le dice dónde encontrar su Dockerfile
-    ports:
-      - "5001:5000" # Mapea el puerto 5001 de tu PC al 5000 del contenedor
+  # NUEVO: Definición de nuestro servicio de base de datos
+  db:
+    image: postgres:13  # Usamos una imagen oficial de PostgreSQL
+    restart: always
+    environment:
+      - POSTGRES_USER=user
+      - POSTGRES_PASSWORD=password
+      - POSTGRES_DB=geodb
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
 
-  # Definición del segundo servicio
+  # MODIFICADO: Nuestro servicio de geolocalización ahora depende de la BD
+  geolocation-service:
+    build: ./geolocation-service
+    restart: always
+    depends_on:
+      - db  # Le dice a Docker que inicie la BD antes que este servicio
+    ports:
+      - "5001:5000"
+    # AÑADE ESTE BLOQUE
+    environment:
+      - POSTGRES_USER=user
+      - POSTGRES_PASSWORD=password
+      - POSTGRES_DB=geodb
+
   weather-service:
     build: ./weather-service
+    restart: always
     ports:
-      - "5002:5000" # Mapea el puerto 5002 de tu PC al 5000 del contenedor
-    # Docker Compose crea una red donde este servicio puede encontrar
-    # al otro usando su nombre: "geolocation-service"
+      - "5002:5000"
+
+# NUEVO: Definición del volumen para que los datos sobrevivan
+volumes:
+  postgres_data:
