@@ -1,0 +1,3 @@
+# weather-service/requirements.txt
+Flask
+requests

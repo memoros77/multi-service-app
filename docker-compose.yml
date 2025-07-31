@@ -1,0 +1,17 @@
+# docker-compose.yml
+version: '3.8'
+
+services:
+  # Definición del primer servicio
+  geolocation-service:
+    build: ./geolocation-service  # Le dice dónde encontrar su Dockerfile
+    ports:
+      - "5001:5000" # Mapea el puerto 5001 de tu PC al 5000 del contenedor
+
+  # Definición del segundo servicio
+  weather-service:
+    build: ./weather-service
+    ports:
+      - "5002:5000" # Mapea el puerto 5002 de tu PC al 5000 del contenedor
+    # Docker Compose crea una red donde este servicio puede encontrar
+    # al otro usando su nombre: "geolocation-service"
