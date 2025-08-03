@@ -1,0 +1,14 @@
+# k8s/weather-service.yml
+apiVersion: v1
+kind: Service
+metadata:
+  name: weather-service
+spec:
+  type: NodePort
+  selector:
+    app: weather
+  ports:
+    - protocol: TCP
+      port: 5000
+      targetPort: 5000
+      nodePort: 30002 # Usamos un puerto diferente para no chocar con el otro

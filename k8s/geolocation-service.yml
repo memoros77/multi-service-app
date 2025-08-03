@@ -1,0 +1,14 @@
+# k8s/geolocation-service.yml
+apiVersion: v1
+kind: Service
+metadata:
+  name: geolocation-service
+spec:
+  type: NodePort # Un tipo de servicio que expone la app fuera del clúster
+  selector:
+    app: geolocation # Redirige el tráfico a los Pods con esta etiqueta
+  ports:
+    - protocol: TCP
+      port: 5000 # Puerto interno del clúster
+      targetPort: 5000 # Puerto del contenedor
+      nodePort: 30001 # Puerto que usaremos para acceder desde el exterior

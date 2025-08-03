@@ -1,0 +1,33 @@
+# k8s/geolocation-deployment.yml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: geolocation-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: geolocation
+  template:
+    metadata:
+      labels:
+        app: geolocation
+    spec:
+      containers:
+      - name: geolocation-service
+        image: geolocation-service:k8s # La imagen que acabamos de construir
+        imagePullPolicy: IfNotPresent # Le dice a K8s que use la imagen local si existe
+        ports:
+        - containerPort: 5000
+        env:
+          - name: POSTGRES_HOST
+            value: "db-service" # El nombre del Service de la BD
+          - name: POSTGRES_DB
+            value: "geodb"
+          - name: POSTGRES_USER
+            value: "user"
+          - name: POSTGRES_PASSWORD
+            valueFrom:
+              secretKeyRef:
+                name: db-secret
+                key: POSTGRES_PASSWORD

@@ -1,0 +1,30 @@
+# k8s/db-deployment.yml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: db-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: db
+  template:
+    metadata:
+      labels:
+        app: db
+    spec:
+      containers:
+      - name: postgres
+        image: postgres:13
+        ports:
+        - containerPort: 5432
+        env:
+          - name: POSTGRES_DB
+            value: "geodb"
+          - name: POSTGRES_USER
+            value: "user"
+          - name: POSTGRES_PASSWORD
+            valueFrom:
+              secretKeyRef:
+                name: db-secret # Nombre del Secret que creamos
+                key: POSTGRES_PASSWORD # Llave dentro del Secret

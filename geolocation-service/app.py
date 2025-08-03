@@ -10,7 +10,7 @@ app = Flask(__name__)
 def get_db_connection():
     # Los datos de conexión vienen de las variables de entorno de Docker Compose
     conn = psycopg2.connect(
-        host="db", # El nombre del servicio en docker-compose.yml
+        host=os.environ.get("POSTGRES_HOST"), # <-- ¡Arreglado!
         database=os.environ.get("POSTGRES_DB"),
         user=os.environ.get("POSTGRES_USER"),
         password=os.environ.get("POSTGRES_PASSWORD")

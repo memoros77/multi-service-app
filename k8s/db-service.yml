@@ -1,0 +1,12 @@
+# k8s/db-service.yml
+apiVersion: v1
+kind: Service
+metadata:
+  name: db-service # Este será el "hostname" para conectar
+spec:
+  selector:
+    app: db # Redirige el tráfico a los Pods con esta etiqueta
+  ports:
+    - protocol: TCP
+      port: 5432
+      targetPort: 5432

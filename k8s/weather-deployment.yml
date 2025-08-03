@@ -1,0 +1,25 @@
+# k8s/weather-deployment.yml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: weather-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: weather
+  template:
+    metadata:
+      labels:
+        app: weather
+    spec:
+      containers:
+      - name: weather-service
+        image: weather-service:k8s
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 5000
+        env:
+          - name: GEOLOCATION_API_URL
+            # ¡Magia! Usamos el nombre del Service de geolocation
+            value: "http://geolocation-service:5000"
