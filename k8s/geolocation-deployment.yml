@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
       - name: geolocation-service
-        image: geolocation-service:k8s # La imagen que acabamos de construir
+        image: geolocation-service:k8s-trace # La imagen que acabamos de construir
         imagePullPolicy: IfNotPresent # Le dice a K8s que use la imagen local si existe
         ports:
         - containerPort: 5000
@@ -31,3 +31,7 @@ spec:
               secretKeyRef:
                 name: db-secret
                 key: POSTGRES_PASSWORD
+          - name: SERVICE_NAME
+            value: "geolocation-service" # o "weather-service" en el otro archivo
+          - name: JAEGER_AGENT_HOST
+            value: "jaeger-service" # El nombre del servicio del agente de Jaeger 

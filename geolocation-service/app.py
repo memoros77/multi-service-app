@@ -3,8 +3,16 @@ from flask import Flask, jsonify
 import psycopg2
 import os
 import time
+from opentelemetry.instrumentation.flask import FlaskInstrumentor
+from tracer import configure_tracer # <-- Importar nuestra configuración
+
+# Configurar el tracer ANTES de crear la app
+configure_tracer()
 
 app = Flask(__name__)
+
+# Instrumentar la app de Flask automáticamente
+FlaskInstrumentor().instrument_app(app)
 
 # --- Función para conectar a la BD ---
 def get_db_connection():

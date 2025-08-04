@@ -1,3 +1,7 @@
 # geolocation-service/requirements.txt
 Flask
 psycopg2-binary
+opentelemetry-api
+opentelemetry-sdk
+opentelemetry-instrumentation-flask
+opentelemetry-exporter-otlp

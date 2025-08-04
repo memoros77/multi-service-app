@@ -2,7 +2,7 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: weather-deployment-final
+  name: weather-deployment
 spec:
   replicas: 1
   selector:
@@ -14,8 +14,8 @@ spec:
         app: weather
     spec:
       containers:
-      - name: weather-service-final
-        image: weather-service:k8s-final
+      - name: weather-servic
+        image: weather-service:k8s-trace
         imagePullPolicy: IfNotPresent
         ports:
         - containerPort: 5000
@@ -23,3 +23,7 @@ spec:
           - name: GEOLOCATION_API_URL
             # ¡Magia! Usamos el nombre del Service de geolocation
             value: "http://geolocation-service:5000"
+          - name: SERVICE_NAME
+            value: "weather-service" # o "weather-service" en el otro archivo
+          - name: JAEGER_AGENT_HOST
+            value: "jaeger-service" # El nombre del servicio del agente de Jaeger 

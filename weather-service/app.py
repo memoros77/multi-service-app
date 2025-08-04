@@ -3,9 +3,17 @@ from flask import Flask, jsonify
 import requests
 import os
 from prometheus_flask_exporter import PrometheusMetrics # <--- 1. IMPORTAR
+from opentelemetry.instrumentation.flask import FlaskInstrumentor
+from tracer import configure_tracer # <-- Importar nuestra configuración
+
+# Configurar el tracer ANTES de crear la app
+configure_tracer()
 
 app = Flask(__name__)
 # metrics = PrometheusMetrics(app) # <--- 2. INICIALIZAR #
+
+# Instrumentar la app de Flask automáticamente
+FlaskInstrumentor().instrument_app(app)
 
 # Obtenemos la URL del otro servicio desde una variable de entorno
 # Docker Compose nos la dará. Por defecto, será esta:
