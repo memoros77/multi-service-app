@@ -1,3 +1,4 @@
 # weather-service/requirements.txt
 Flask
 requests
+prometheus-flask-exporter

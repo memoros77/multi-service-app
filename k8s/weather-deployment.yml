@@ -2,7 +2,7 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: weather-deployment
+  name: weather-deployment-final
 spec:
   replicas: 1
   selector:
@@ -14,8 +14,8 @@ spec:
         app: weather
     spec:
       containers:
-      - name: weather-service
-        image: weather-service:k8s
+      - name: weather-service-final
+        image: weather-service:k8s-final
         imagePullPolicy: IfNotPresent
         ports:
         - containerPort: 5000
