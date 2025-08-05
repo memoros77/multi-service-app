@@ -15,8 +15,8 @@ spec:
     spec:
       containers:
       - name: geolocation-service
-        image: geolocation-service:k8s-trace # La imagen que acabamos de construir
-        imagePullPolicy: IfNotPresent # Le dice a K8s que use la imagen local si existe
+        image: memoros77/geolocation-service:latest # La imagen que acabamos de construir
+        imagePullPolicy: Always # Le dice a K8s que use la imagen local si existe
         ports:
         - containerPort: 5000
         env:

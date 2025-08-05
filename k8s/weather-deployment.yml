@@ -14,9 +14,9 @@ spec:
         app: weather
     spec:
       containers:
-      - name: weather-servic
-        image: weather-service:k8s-trace
-        imagePullPolicy: IfNotPresent
+      - name: weather-service
+        image: memoros77/weather-service:latest
+        imagePullPolicy: Always
         ports:
         - containerPort: 5000
         env:
