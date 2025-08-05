@@ -33,18 +33,18 @@ jobs:
         tags: ${{ secrets.DOCKERHUB_USERNAME }}/weather-service:latest
 
   # --- NUEVO JOB PARA DESPLEGAR ---
-  deploy-to-k8s:
-    needs: build-and-push # Este job depende del anterior
-    runs-on: ubuntu-latest
-    steps:
-    - name: Check out the repo
-      uses: actions/checkout@v4
+  #deploy-to-k8s:
+  #  needs: build-and-push # Este job depende del anterior
+  #  runs-on: ubuntu-latest
+  #  steps:
+  #  - name: Check out the repo
+  #    uses: actions/checkout@v4
 
-    - name: Set up Kubeconfig
-      run: |
-        mkdir -p ~/.kube
-        echo "${{ secrets.KUBE_CONFIG }}" | base64 --decode > ~/.kube/config
+  #  - name: Set up Kubeconfig
+  #    run: |
+  #      mkdir -p ~/.kube
+  #      echo "${{ secrets.KUBE_CONFIG }}" | base64 --decode > ~/.kube/config
 
-    - name: Deploy to Kubernetes
-      run: |
-        kubectl apply -f k8s/
+  #  - name: Deploy to Kubernetes
+  #    run: |
+  #      kubectl apply -f k8s/
